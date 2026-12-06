@@ -59,13 +59,13 @@ Material:
     - _Opacity: 0.5
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _WaveSpeed: 3
-    - _WaveWidth: 0.1
+    - _WaveSpeed: 0.5
+    - _WaveWidth: 0.3
     m_Colors:
     - _FlowDirection: {r: 0, g: 0.1, b: 0, a: 0}
     - _Fresnel_Color: {r: 0.33581963, g: 0.17770192, b: 11.313709, a: 1}
-    - _ImpactColor: {r: 0.5505073, g: 0.56786865, b: 0.8396226, a: 1}
-    - _ImpactPosition: {r: -1.073, g: 3.53, b: -5, a: 0}
+    - _ImpactColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ImpactPosition: {r: 0, g: 0, b: 0, a: 0}
     - _WaterColor: {r: 0, g: 0.8486376, b: 4, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
