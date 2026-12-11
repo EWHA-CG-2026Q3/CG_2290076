@@ -289,9 +289,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 55743396}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d447ab157bd74e979b7ff8bf0589045, type: 3}
+  m_Script: {fileID: 11500000, guid: 8d2e1fedecf7f4e7598e51c93fb8fb0c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Mid_CustomStair
+  m_EditorClassIdentifier: Assembly-CSharp::Final_CustomStair
   stepCount: 3
   stepWidth: 1.79
   stepHeight: 0.2
@@ -321,7 +321,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 5f0757128090b4f3ba21b59de95beb84, type: 2}
+  - {fileID: 2100000, guid: 6bbbac2e88c1b4b2d8283a19e9a91b46, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -396,9 +396,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 131869163}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d447ab157bd74e979b7ff8bf0589045, type: 3}
+  m_Script: {fileID: 11500000, guid: 8d2e1fedecf7f4e7598e51c93fb8fb0c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Mid_CustomStair
+  m_EditorClassIdentifier: Assembly-CSharp::Final_CustomStair
   stepCount: 3
   stepWidth: 1.79
   stepHeight: 0.2
@@ -428,7 +428,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 5f0757128090b4f3ba21b59de95beb84, type: 2}
+  - {fileID: 2100000, guid: 6bbbac2e88c1b4b2d8283a19e9a91b46, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -642,9 +642,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 328552442}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d447ab157bd74e979b7ff8bf0589045, type: 3}
+  m_Script: {fileID: 11500000, guid: 8d2e1fedecf7f4e7598e51c93fb8fb0c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Mid_CustomStair
+  m_EditorClassIdentifier: Assembly-CSharp::Final_CustomStair
   stepCount: 3
   stepWidth: 1.79
   stepHeight: 0.2
@@ -674,7 +674,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: faf7f827077044227aa52919941a542a, type: 2}
+  - {fileID: 2100000, guid: 19ad054e77a0e4d3f803ff14c2ab8ae3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -927,9 +927,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 412501350}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d447ab157bd74e979b7ff8bf0589045, type: 3}
+  m_Script: {fileID: 11500000, guid: 8d2e1fedecf7f4e7598e51c93fb8fb0c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Mid_CustomStair
+  m_EditorClassIdentifier: Assembly-CSharp::Final_CustomStair
   stepCount: 3
   stepWidth: 1.79
   stepHeight: 0.2
@@ -959,7 +959,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: faf7f827077044227aa52919941a542a, type: 2}
+  - {fileID: 2100000, guid: 19ad054e77a0e4d3f803ff14c2ab8ae3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1072,7 +1072,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 502acfd1aeec04b7fbabfed57055d69c, type: 2}
+  - {fileID: 2100000, guid: 38497cf85b18d4b04b23a15ad68983bf, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1411,7 +1411,7 @@ Animator:
   m_GameObject: {fileID: 506427569}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 3eb67c2139c24486e944db4bd7820afb, type: 2}
+  m_Controller: {fileID: 9100000, guid: d1c9362b0bc2464a8d4bb59aececc075, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1456,7 +1456,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: f05ffea3d14ad4435abd61b284b32e5a, type: 2}
+  sharedProfile: {fileID: 11400000, guid: d2e8a4a9d31b49baabb9173d67b7f87e, type: 2}
 --- !u!4 &576247085
 Transform:
   m_ObjectHideFlags: 0
@@ -1869,7 +1869,7 @@ Animator:
   m_GameObject: {fileID: 1003438863}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 585205c1f4406461db6112550461ce0d, type: 2}
+  m_Controller: {fileID: 9100000, guid: f2f731434dc144aa8f1173694b4eee45, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -3050,9 +3050,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1428448731}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 738c0a45776aa4c889cd0dec3fed8a57, type: 3}
+  m_Script: {fileID: 11500000, guid: aaa05546004e34718974475067d22ea4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Mid_CustomTub
+  m_EditorClassIdentifier: Assembly-CSharp::Final_CustomTub
   width: 1.8
   depth: 1.4
   height: 0.6
@@ -3081,7 +3081,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: faf7f827077044227aa52919941a542a, type: 2}
+  - {fileID: 2100000, guid: 19ad054e77a0e4d3f803ff14c2ab8ae3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3249,7 +3249,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7002931457c9d4faf8b05b0f8d5caf17, type: 2}
+  - {fileID: 2100000, guid: b47bc249ca689432fbac1ba9586b860a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3280,7 +3280,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1594497027}
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!4 &1594497031
 Transform:
   m_ObjectHideFlags: 0
@@ -3305,9 +3305,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1594497027}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fcfbeb92e06364f7caa872e95a69f4a8, type: 3}
+  m_Script: {fileID: 11500000, guid: cd5475dfd33bd4ab99d935edb5b9b8ae, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Mid_FloatMotion
+  m_EditorClassIdentifier: Assembly-CSharp::Final_FloatingTube
   sourceMesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!43 &1703036700
 Mesh:
@@ -3533,9 +3533,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1897955497}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 738c0a45776aa4c889cd0dec3fed8a57, type: 3}
+  m_Script: {fileID: 11500000, guid: aaa05546004e34718974475067d22ea4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Mid_CustomTub
+  m_EditorClassIdentifier: Assembly-CSharp::Final_CustomTub
   width: 1.8
   depth: 1.4
   height: 0.6
@@ -3564,7 +3564,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 5f0757128090b4f3ba21b59de95beb84, type: 2}
+  - {fileID: 2100000, guid: 6bbbac2e88c1b4b2d8283a19e9a91b46, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3681,7 +3681,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ba80eec340f614b66b8d73ec5ed2c540, type: 2}
+  - {fileID: 2100000, guid: 446a016c973644266a9d2313491555d4, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3794,7 +3794,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: e26fad1f0b2e94b69bef7c2fbe733b13, type: 2}
+  - {fileID: 2100000, guid: 17a21bb0092a54edc9041110405e2902, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
