@@ -14,10 +14,13 @@ Shader "CG/Final/Cold Water Blinn Rim Flow"
 
     SubShader
     {
-        Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" }
+        Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" "Queue"="Transparent-10" }
         Pass
         {
             Tags { "LightMode"="UniversalForward" }
+            Blend SrcAlpha OneMinusSrcAlpha
+            ZWrite Off
+
             HLSLPROGRAM
             #pragma target 3.5
             #pragma vertex Vert
@@ -107,7 +110,7 @@ Shader "CG/Final/Cold Water Blinn Rim Flow"
 
                 half rim = pow(1.0h - saturate(dot(normal, view)), 3.0h);
                 color += _RimColor.rgb * (0.42h * rim + 0.32h * crest);
-                return half4(color, 1);
+                return half4(color, _BaseColor.a);
             }
             ENDHLSL
         }
