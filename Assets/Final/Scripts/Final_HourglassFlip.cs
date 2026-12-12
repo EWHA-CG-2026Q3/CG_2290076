@@ -8,6 +8,7 @@ public sealed class Final_HourglassFlip : MonoBehaviour
     [SerializeField, Min(0f)] float liftHeight = 0.08f;
 
     Final_HourglassSand sand;
+    Final_HourglassBathEffects bathEffects;
     Vector3 restPosition;
     Quaternion restRotation;
     double startTime;
@@ -15,9 +16,11 @@ public sealed class Final_HourglassFlip : MonoBehaviour
     void OnEnable()
     {
         sand = GetComponent<Final_HourglassSand>();
+        bathEffects = GetComponent<Final_HourglassBathEffects>();
         restPosition = transform.localPosition;
         restRotation = transform.localRotation;
         startTime = Time.timeAsDouble;
+        if (bathEffects) bathEffects.SetPhase(0f, false);
     }
 
     void Update()
@@ -25,9 +28,14 @@ public sealed class Final_HourglassFlip : MonoBehaviour
         Matrix4x4 pose = EvaluatePose(Time.timeAsDouble - startTime, out float progress, out bool startsInverted);
         transform.SetLocalPositionAndRotation(pose.MultiplyPoint3x4(Vector3.zero), pose.rotation);
         if (sand) sand.SetFlip(progress, startsInverted);
+        if (bathEffects) bathEffects.SetPhase(progress, startsInverted);
     }
 
-    void OnDisable() => transform.SetLocalPositionAndRotation(restPosition, restRotation);
+    void OnDisable()
+    {
+        transform.SetLocalPositionAndRotation(restPosition, restRotation);
+        if (bathEffects) bathEffects.StopEffects();
+    }
 
     Matrix4x4 EvaluatePose(double elapsed, out float progress, out bool startsInverted)
     {
