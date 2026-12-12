@@ -12,101 +12,98 @@ public class Final_FloatingTube : MonoBehaviour
     const float tiltAngle = 5f;
 
     [SerializeField, HideInInspector] Mesh sourceMesh;
+    [SerializeField] Final_WaterfallRipple waterfallRipple;
 
+    MeshFilter meshFilter;
     Mesh mesh;
     Vector3[] baseVertices;
     Vector3[] baseNormals;
+    Vector3[] vertices;
+    Vector3[] normals;
 
-    void Start()
+    void OnEnable()
     {
-        MeshFilter mf = GetComponent<MeshFilter>();
+        meshFilter = GetComponent<MeshFilter>();
+        if (!sourceMesh) sourceMesh = meshFilter.sharedMesh;
+        if (!sourceMesh) return;
 
-        if (sourceMesh == null) sourceMesh = mf.sharedMesh;
-        if (sourceMesh == null) return;
- 
         mesh = Instantiate(sourceMesh);
         mesh.name = sourceMesh.name + "_Float";
-        mesh.hideFlags = HideFlags.DontSave;
-        mf.sharedMesh = mesh;
- 
+        mesh.hideFlags = HideFlags.HideAndDontSave;
+        mesh.MarkDynamic();
+        meshFilter.sharedMesh = mesh;
+
         baseVertices = sourceMesh.vertices;
         baseNormals = sourceMesh.normals;
- 
-        ApplyPose(0f);
-    }
-
-    void Update()
-    {
+        vertices = new Vector3[baseVertices.Length];
+        normals = new Vector3[baseNormals.Length];
         ApplyPose(Time.time);
     }
 
-    void ApplyPose(float t)
+    void OnDisable()
     {
-        if(mesh == null || baseVertices == null) return;
-        
-        float bob = Mathf.Sin(t * bobSpeed) * bobHeight;
-        float driftX = Mathf.Cos(t * driftSpeed) * driftRadius;
-        float driftZ = Mathf.Sin(t * driftSpeed) * driftRadius;
-        float spin = t * spinSpeed;
-        float tilt = Mathf.Sin(t * bobSpeed * 0.7f) * tiltAngle;
+        if (!mesh) return;
+        if (meshFilter && meshFilter.sharedMesh == mesh)
+            meshFilter.sharedMesh = sourceMesh;
+        if (Application.isPlaying)
+            Destroy(mesh);
+        else
+            DestroyImmediate(mesh);
+        mesh = null;
+    }
+
+    void Update() => ApplyPose(Time.time);
+
+    void ApplyPose(float time)
+    {
+        if (!mesh) return;
 
         Vector3 scale = transform.localScale;
-        Matrix4x4 S = ScaleMatrix(scale);
-        Matrix4x4 Sinv = ScaleMatrix(new Vector3(1f / scale.x, 1f / scale.y, 1f / scale.z));
-        Matrix4x4 Rz = RotateZMatrix(tilt);
-        Matrix4x4 Ry = RotateYMatrix(spin);
-        Matrix4x4 T = TranslateMatrix(new Vector3(driftX, bob, driftZ));
-        Matrix4x4 M = Sinv * T * Ry * Rz * S;
+        if (scale.x == 0f || scale.y == 0f || scale.z == 0f) return;
+        Matrix4x4 size = Matrix4x4.Scale(scale);
+        Matrix4x4 inverseSize = Matrix4x4.Scale(new Vector3(1f / scale.x, 1f / scale.y, 1f / scale.z));
 
-        Vector3[] verts = new Vector3[baseVertices.Length];
-        Vector3[] normals = new Vector3[baseNormals.Length];
-        Matrix4x4 R = S * Ry * Rz * Sinv;
-        for(int i = 0; i < baseVertices.Length; i++)
+        bool followsWater = waterfallRipple && waterfallRipple.HasImpact;
+        float idleWeight = followsWater ? 0.35f : 1f;
+        float orbitRadius = followsWater ? 0.10f : driftRadius;
+        float orbitPhase = time * driftSpeed;
+        Vector3 offset = new Vector3(
+            Mathf.Cos(orbitPhase) * orbitRadius,
+            Mathf.Sin(time * bobSpeed) * bobHeight * idleWeight,
+            Mathf.Sin(orbitPhase) * orbitRadius);
+        float idleTilt = Mathf.Sin(time * bobSpeed * 0.7f) * tiltAngle * idleWeight;
+        Matrix4x4 waterRotation = Matrix4x4.identity;
+
+        if (followsWater)
         {
-            verts[i] = M.MultiplyPoint3x4(baseVertices[i]);
-            normals[i] = R.MultiplyVector(baseNormals[i]);
+            Vector3 center = transform.TransformPoint(inverseSize.MultiplyVector(offset));
+            waterfallRipple.Sample(center, time, out Vector3 displacement, out Vector3 worldTilt);
+            offset += size.MultiplyVector(transform.InverseTransformVector(displacement));
+
+            float angle = worldTilt.magnitude;
+            if (angle > 0.00001f)
+            {
+                Vector3 axis = transform.InverseTransformDirection(worldTilt / angle);
+                waterRotation = Matrix4x4.Rotate(Quaternion.AngleAxis(angle, axis));
+            }
         }
 
-        mesh.vertices = verts;
-        mesh.normals = normals;
+        // Rotate the flattened tube at its real size, then return to mesh space.
+        Matrix4x4 spin = Matrix4x4.Rotate(Quaternion.AngleAxis(time * spinSpeed, Vector3.up));
+        Matrix4x4 rocking = Matrix4x4.Rotate(Quaternion.AngleAxis(idleTilt, Vector3.forward));
+        Matrix4x4 rotation = waterRotation * spin * rocking;
+        Matrix4x4 pose = inverseSize * Matrix4x4.Translate(offset) * rotation * size;
+        Matrix4x4 normalTransform = size * rotation * inverseSize;
+        for (int i = 0; i < vertices.Length; i++)
+            vertices[i] = pose.MultiplyPoint3x4(baseVertices[i]);
+        for (int i = 0; i < normals.Length; i++)
+            normals[i] = normalTransform.MultiplyVector(baseNormals[i]).normalized;
+
+        mesh.vertices = vertices;
+        if (normals.Length == 0)
+            mesh.RecalculateNormals();
+        else
+            mesh.normals = normals;
         mesh.RecalculateBounds();
-    }
-
-    Matrix4x4 TranslateMatrix(Vector3 p)
-    {
-        Matrix4x4 m = Matrix4x4.identity;
-        m.m03 = p.x;
-        m.m13 = p.y;
-        m.m23 = p.z;
-        return m;
-    }
-
-    Matrix4x4 ScaleMatrix(Vector3 s)
-    {
-        Matrix4x4 m = Matrix4x4.identity;
-        m.m00 = s.x;
-        m.m11 = s.y;
-        m.m22 = s.z;
-        return m;
-    }
-
-    Matrix4x4 RotateYMatrix(float degrees)
-    {
-        float r = degrees * Mathf.Deg2Rad;
-        float c = Mathf.Cos(r), s = Mathf.Sin(r);
-        Matrix4x4 m = Matrix4x4.identity;
-        m.m00 = c; m.m02 = s;
-        m.m20 = -s; m.m22 = c;
-        return m;
-    }
-
-    Matrix4x4 RotateZMatrix(float degrees)
-    {
-        float r = degrees * Mathf.Deg2Rad;
-        float c = Mathf.Cos(r), s = Mathf.Sin(r);
-        Matrix4x4 m = Matrix4x4.identity;
-        m.m00 = c; m.m01 = -s;
-        m.m10 = s; m.m11 = c;
-        return m;
     }
 }
