@@ -5154,6 +5154,8 @@ GameObject:
   - component: {fileID: 1461992125}
   - component: {fileID: 1461992124}
   - component: {fileID: 1461992123}
+  - component: {fileID: 1461992126}
+  - component: {fileID: 1461992127}
   m_Layer: 0
   m_Name: Hourglass
   m_TagString: Untagged
@@ -12612,6 +12614,36 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &1461992126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461992121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 235d8e67f2292484e88b162eaf947e5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Final_HourglassFlip
+  holdTime: 4
+  flipTime: 1.2
+  liftHeight: 0.08
+--- !u!114 &1461992127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461992121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dadb82908467340f99a4986877f1b6cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Final_HourglassSand
+  upperSand: {fileID: 1958606055}
+  lowerSand: {fileID: 1511408405}
+  stream: {fileID: 679319514}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
